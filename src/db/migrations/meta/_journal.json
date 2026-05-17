@@ -1,0 +1,20 @@
+{
+  "version": "5",
+  "dialect": "pg",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1778969280809,
+      "tag": "0000_shiny_paibok",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1778971960607,
+      "tag": "0001_spotty_obadiah_stane",
+      "breakpoints": true
+    }
+  ]
+}
