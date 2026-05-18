@@ -23,6 +23,9 @@ export class MedicalHistoryRepository {
     diagnosis: string;
     procedures?: string;
     notes?: string;
+    servicesRendered?: string[];
+    nextRecommendedServices?: string[];
+    proofPhotosUrls?: string[];
   }) {
     const [row] = await db
       .insert(consultations)
@@ -33,6 +36,9 @@ export class MedicalHistoryRepository {
         diagnosis: input.diagnosis,
         procedures: input.procedures ?? null,
         notes: input.notes ?? null,
+        servicesRendered: input.servicesRendered ?? null,
+        nextRecommendedServices: input.nextRecommendedServices ?? null,
+        proofPhotosUrls: input.proofPhotosUrls ?? null,
       })
       .returning();
     return row;

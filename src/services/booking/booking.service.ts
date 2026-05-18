@@ -35,4 +35,19 @@ export class BookingService {
     // VETERINARIAN sees all PENDING/CONFIRMED bookings to manage their schedule.
     return this.repo.findAllActive();
   }
+
+  async updateStatus(
+    bookingId: string,
+    status: "PENDING" | "CONFIRMED" | "COMPLETED",
+    requester: Requester,
+  ) {
+    if (requester.role !== "VETERINARIAN") throw new ForbiddenError();
+
+    const booking = await this.repo.findById(bookingId);
+    if (!booking) throw new NotFoundError("Booking");
+
+    const updated = await this.repo.updateStatus(bookingId, status);
+    if (!updated) throw new NotFoundError("Booking");
+    return updated;
+  }
 }

@@ -15,6 +15,34 @@
       "when": 1778971960607,
       "tag": "0001_spotty_obadiah_stane",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1778983114162,
+      "tag": "0002_grey_ultragirl",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1747353600000,
+      "tag": "0003_phase4_species_rename",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1747440000000,
+      "tag": "0004_phase5_image_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1779031470228,
+      "tag": "0005_curly_mimic",
+      "breakpoints": true
     }
   ]
 }

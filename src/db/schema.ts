@@ -2,6 +2,7 @@ import {
   boolean,
   date,
   index,
+  jsonb,
   pgEnum,
   pgTable,
   text,
@@ -23,7 +24,7 @@ export const SERVICE_TYPES = [
 
 // ─── Enums ──────────────────────────────────────────────────────────────────
 export const userRoleEnum = pgEnum("user_role", ["VETERINARIAN", "TUTOR"]);
-export const speciesEnum = pgEnum("species", ["DOG", "CAT"]);
+export const speciesEnum = pgEnum("species", ["perro", "gato"]);
 export const notificationStatusEnum = pgEnum("notification_status", [
   "PENDING",
   "SENT",
@@ -40,6 +41,13 @@ export const users = pgTable("users", {
   fullName: varchar("full_name", { length: 150 }).notNull(),
   role: userRoleEnum("role").notNull(),
   licenseNumber: varchar("license_number", { length: 50 }), // veterinarians only
+  firstName: varchar("first_name", { length: 100 }),
+  lastName: varchar("last_name", { length: 100 }),
+  identificationNumber: varchar("identification_number", { length: 50 }).unique(),
+  birthdate: date("birthdate"),
+  address: text("address"),
+  phone: varchar("phone", { length: 20 }),
+  faceIdUrl: text("face_id_url"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
@@ -56,6 +64,7 @@ export const pets = pgTable(
     species: speciesEnum("species").notNull(),
     breed: varchar("breed", { length: 100 }),
     birthDate: date("birth_date"),
+    profilePhotoUrl: text("profile_photo_url"),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => ({
@@ -97,6 +106,9 @@ export const consultations = pgTable(
     diagnosis: text("diagnosis").notNull(),
     procedures: text("procedures"),
     notes: text("notes"),
+    servicesRendered: jsonb("services_rendered").$type<string[]>(),
+    nextRecommendedServices: jsonb("next_recommended_services").$type<string[]>(),
+    proofPhotosUrls: jsonb("proof_photos_urls").$type<string[]>(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => ({
@@ -144,6 +156,21 @@ export const serviceBookings = pgTable(
   (t) => ({
     tutorIdx: index("idx_bookings_tutor").on(t.tutorId),
     statusIdx: index("idx_bookings_status").on(t.status),
+  }),
+);
+
+// ─── Password Resets ─────────────────────────────────────────────────────────
+export const passwordResets = pgTable(
+  "password_resets",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    emailOrPhone: varchar("email_or_phone", { length: 255 }).notNull(),
+    code: varchar("code", { length: 6 }).notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => ({
+    emailOrPhoneIdx: index("idx_password_resets_email_or_phone").on(t.emailOrPhone),
   }),
 );
 
@@ -196,3 +223,5 @@ export type Notification = typeof notifications.$inferSelect;
 export type NewNotification = typeof notifications.$inferInsert;
 export type ServiceBooking = typeof serviceBookings.$inferSelect;
 export type NewServiceBooking = typeof serviceBookings.$inferInsert;
+export type PasswordReset = typeof passwordResets.$inferSelect;
+export type NewPasswordReset = typeof passwordResets.$inferInsert;

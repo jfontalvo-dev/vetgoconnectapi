@@ -21,13 +21,13 @@ router.post(
   createVaccineHandler,
 );
 router.put(
-  "/vaccines/:id",
+  "/vaccines/:vaccineId",
   authMiddleware,
   requireRole("VETERINARIAN"),
   updateVaccineHandler,
 );
 router.delete(
-  "/vaccines/:id",
+  "/vaccines/:vaccineId",
   authMiddleware,
   requireRole("VETERINARIAN"),
   deleteVaccineHandler,

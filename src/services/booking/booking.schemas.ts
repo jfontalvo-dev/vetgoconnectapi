@@ -8,4 +8,9 @@ export const createBookingSchema = z.object({
   notes: z.string().max(2000).optional(),
 });
 
+export const updateBookingStatusSchema = z.object({
+  status: z.enum(["PENDING", "CONFIRMED", "COMPLETED"]),
+});
+
 export type CreateBookingDto = z.infer<typeof createBookingSchema>;
+export type UpdateBookingStatusDto = z.infer<typeof updateBookingStatusSchema>;

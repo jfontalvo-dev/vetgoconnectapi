@@ -13,20 +13,17 @@ export interface CreateConsultationInput {
   diagnosis: string;
   procedures?: string;
   notes?: string;
+  servicesRendered?: string[];
+  nextRecommendedServices?: string[];
+  proofPhotosUrls?: string[];
 }
 
 export class MedicalHistoryService {
   constructor(private repo: MedicalHistoryRepository) {}
 
   /**
-   * Retrieves the full consultation history for a pet.
-   *
-   * Access rules:
-   *  - VETERINARIAN: global read access.
-   *  - TUTOR: must own the pet, otherwise ForbiddenError.
-   *
-   * Returns: `{ pet, history }`. Pet is included so the frontend can render
-   * a header without a second API call.
+   * Returns the full consultation history for a pet.
+   * VETs have global read access; TUTORs must own the pet.
    */
   async getPetHistory(petId: string, requester: RequesterContext) {
     const pet = await this.repo.findPetById(petId);
@@ -41,11 +38,9 @@ export class MedicalHistoryService {
   }
 
   /**
-   * Registers a new consultation. Only veterinarians may write.
-   *
-   * Defense in depth: the role middleware already gates this route, but we
-   * re-check here so the service stays safe even if called directly (e.g.
-   * by another service or in a unit-test harness without the HTTP layer).
+   * Creates a new consultation record. Only veterinarians may write.
+   * The proofPhotosUrls array comes from files already uploaded to GCS
+   * by the controller layer.
    */
   async createConsultation(
     input: CreateConsultationInput,
@@ -65,6 +60,9 @@ export class MedicalHistoryService {
       diagnosis: input.diagnosis,
       procedures: input.procedures,
       notes: input.notes,
+      servicesRendered: input.servicesRendered,
+      nextRecommendedServices: input.nextRecommendedServices,
+      proofPhotosUrls: input.proofPhotosUrls,
     });
   }
 }

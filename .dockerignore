@@ -1,0 +1,46 @@
+# ─── Version control ─────────────────────────────────────────────────────────
+.git/
+.gitignore
+.github/
+
+# ─── Local secrets — NEVER bake into the image ───────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── Deno local caches ────────────────────────────────────────────────────────
+# DENO_DIR is set to /deno-dir inside the image; host cache must not leak in.
+.deno/
+
+# ─── Node modules ─────────────────────────────────────────────────────────────
+# `deno install --frozen` creates node_modules/ inside the image.
+# The host's node_modules/ must not override it.
+node_modules/
+
+# ─── Test artefacts ───────────────────────────────────────────────────────────
+tests/
+coverage/
+**/*.test.ts
+**/*.integration.test.ts
+
+# ─── Build / generated files ──────────────────────────────────────────────────
+dist/
+*.log
+*.tmp
+
+# ─── Documentation ────────────────────────────────────────────────────────────
+# Excluded to keep image lean; include README.md if you ship it as a label.
+SEEDER.md
+*.md
+!README.md
+
+# ─── IDE / OS noise ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# ─── CI / deployment scripts ─────────────────────────────────────────────────
+# The deploy script is not needed inside the container.
+deploy.sh
+cloudbuild.yaml

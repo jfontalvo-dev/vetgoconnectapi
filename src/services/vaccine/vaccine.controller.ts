@@ -32,7 +32,7 @@ export async function createVaccineHandler(c: Context<{ Variables: AppVariables 
 }
 
 export async function updateVaccineHandler(c: Context<{ Variables: AppVariables }>) {
-  const id = c.req.param("id");
+  const id = c.req.param("vaccineId");
   const user = c.get("user");
   const body = await c.req.json().catch(() => null);
 
@@ -49,7 +49,7 @@ export async function updateVaccineHandler(c: Context<{ Variables: AppVariables 
 }
 
 export async function deleteVaccineHandler(c: Context<{ Variables: AppVariables }>) {
-  const id = c.req.param("id");
+  const id = c.req.param("vaccineId");
   const user = c.get("user");
   await service.delete(id, { userId: user.id, role: user.role });
   return c.body(null, 204);

@@ -1,6 +1,6 @@
-# VetGoConnect API
+# The Novapet API
 
-REST API backend for the VetGoConnect veterinary application.
+REST API backend for The Novapet veterinary application.
 
 ## Stack
 
@@ -20,10 +20,10 @@ cp .env.example .env
 # Edit .env with your DB credentials and a strong JWT_SECRET
 
 # 2. Create the database (PostgreSQL must be running)
-createdb vetgoconnect
+createdb the-novapet
 
 # 3. Apply the schema
-psql -d vetgoconnect -f src/db/schema.sql
+psql -d the-novapet -f src/db/schema.sql
 
 # 4. Run the dev server
 deno task dev
